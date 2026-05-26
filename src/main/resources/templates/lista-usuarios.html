@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/inventario.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Gestión de Usuarios del Sistema</h1>
+    <p class="bienvenida">Panel de control de credenciales y roles asignados.</p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre de Usuario</th>
+            <th>Rol Asignado</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.id}">1</td>
+            <td th:text="${u.usuario}" style="font-weight: 500;"></td>
+            <td>
+                    <span th:text="${u.rol}"
+                          th:classappend="${u.rol == 'ADMIN' ? 'badge-admin' : 'badge-docente'}">
+                    </span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <div style="margin-top: 20px;">
+        <a th:href="@{/home}" class="btn-edit" style="background-color: #7f8c8d;">Volver al Inventario</a>
+    </div>
+</div>
+
+</body>
+</html>

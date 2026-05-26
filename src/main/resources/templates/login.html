@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<div class="container">
+        <div class="form-card">
+            <h2>Bienvenido</h2>
+            <form th:action="@{/login}" th:object="${usuarioFormulario}" method="post">
+                <!-- Mensaje de error (solo se muestra si existe el atributo 'error') -->
+                <p th:if="${error}" style="color: red; text-align: center;" th:text="${error}"></p>
+
+                <div class="input-group">
+                    <label>Nombre de Usuario</label>
+                    <input type="text" th:field="*{usuario}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" th:field="*{contrasenia}" required>
+                </div>
+                <button type="submit" class="btn">Ingresar</button>
+            </form>
+            <p class="footer-text">¿No tienes cuenta? <a th:href="@{/registro}">Regístrate</a></p>
+        </div>
+</div>
+</body>
+</html>
+

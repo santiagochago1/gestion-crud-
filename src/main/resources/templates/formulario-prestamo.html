@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Préstamo</title>
+    <link rel="stylesheet" th:href="@{/css/inventario.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Despachar Nuevo Préstamo</h2>
+    <form th:action="@{/prestamos/guardar}" th:object="${prestamo}" method="post">
+
+        <div class="input-group">
+            <label>Profesor / Responsable</label>
+            <select th:field="*{usuario}" required>
+                <option value="">-- Seleccione al Docente --</option>
+                <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.usuario + ' (' + u.rol + ')'}"></option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Artículo a Retirar</label>
+            <select th:field="*{producto}" required>
+                <option value="">-- Seleccione el Producto --</option>
+                <option th:each="p : ${productos}" th:value="${p.id}"
+                        th:text="${p.nombre + ' - Stock: ' + p.cantDisponible}"></option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Cantidad a Entregar</label>
+            <input type="number" th:field="*{cantidadPrestada}" min="1" required>
+        </div>
+
+        <div class="acciones">
+            <button type="submit" class="btn-nuevo">Registrar Salida</button>
+            <a th:href="@{/prestamos}" class="btn-edit" style="background-color: #7f8c8d;">Volver</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

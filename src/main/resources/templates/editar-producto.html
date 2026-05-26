@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Producto</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Editar Producto</h2>
+
+    <div th:if="${error}" style="background-color: #e74c3c; color: white; padding: 10px; border-radius: 4px; margin-bottom: 15px;">
+        <p th:text="${error}" style="margin: 0; font-weight: bold;"></p>
+    </div>
+
+    <form th:action="@{/productos/actualizar}" th:object="${producto}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="input-group">
+            <label>Nombre del Producto</label>
+            <input type="text" th:field="*{nombre}" required>
+        </div>
+
+        <div class="input-group">
+            <label>Ubicación (Aula/Bodega)</label>
+            <input type="text" th:field="*{ubicacion}">
+        </div>
+
+        <hr>
+        <h3>Cantidades</h3>
+        <div class="grid-cantidades">
+            <div>
+                <label>Disponible</label>
+                <input type="number" th:field="*{cantDisponible}">
+            </div>
+            <div>
+                <label>Ocupada</label>
+                <input type="number" th:field="*{cantOcupada}" >
+            </div>
+            <div>
+                <label>Averiada</label>
+                <input type="number" th:field="*{cantAveriada}">
+            </div>
+            <div>
+                <label>En Reparación</label>
+                <input type="number" th:field="*{cantEnReparacion}">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Categoría / Área</label>
+            <select th:field="*{categoria}">
+                <option value="">-- Seleccione una Categoría --</option>
+                <option th:each="cat : ${categorias}"
+                        th:value="${cat.id}"
+                        th:text="${cat.nombre}">
+                </option>
+            </select>
+        </div>
+
+        <div class="acciones">
+            <button type="submit" class="btn-guardar">Guardar Cambios</button>
+            <a th:href="@{/home}" class="btn-cancelar">Cancelar</a>
+        </div>
+    </form> </div> </body>
+</html>

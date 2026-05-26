@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario de Productos</title>
+  <link rel="stylesheet" th:href="@{/css/inventario.css}">
+</head>
+<body>
+
+<div class="container">
+  <h1>Inventario Escolar</h1>
+  <p class="bienvenida">Bienvenido, <span th:text="${usuarioLogueado.usuario}">Usuario</span>
+    (<strong th:text="${usuarioLogueado.rol}">Rol</strong>)</p>
+
+  <div style="margin-bottom: 15px;">
+    <a th:href="@{/productos/exportar/excel}" class="btn-nuevo" style="background-color: #27ae60; text-decoration: none; display: inline-block;">
+      <i class="fa-solid fa-file-excel"></i> Descargar Reporte Excel
+    </a>
+  </div>
+
+  <div class="admin-section" th:if="${usuarioLogueado.rol == 'ADMIN'}">
+    <h3>Panel de Administración</h3>
+    <a th:href="@{/productos/nuevo}" class="btn-nuevo" style="margin-right: 10px;">+ Añadir Nuevo Producto</a>
+    <a th:href="@{/usuarios}" class="btn-edit" style="background-color: #9b59b6; margin-right: 10px;">Ver Usuarios y Roles</a>
+    <a th:href="@{/prestamos}" class="btn-edit" style="background-color: #e67e22;">Control de Préstamos</a>
+  </div>
+
+  <table>
+    <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Ubicación</th>
+      <th>Disponible</th>
+      <th>Ocupado</th>
+      <th>Averiado</th>
+      <th>En Reparación</th>
+      <th>Cantidad Total</th>
+      <th>Categoría</th>
+      <th th:if="${usuarioLogueado.rol == 'ADMIN'}">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${productos}">
+      <td th:text="${p.nombre}"></td>
+      <td th:text="${p.ubicacion}"></td>
+      <td th:text="${p.cantDisponible}"></td>
+      <td th:text="${p.cantOcupada}"></td>
+      <td th:text="${p.cantAveriada}"></td>
+      <td th:text="${p.cantEnReparacion}"></td>
+      <td style="font-weight: bold;" th:text="${p.getCantidadTotalCalculada()}"></td>
+      <td th:text="${p.categoria != null ? p.categoria.nombre : 'Sin Categoría'}"></td>
+
+      <td th:if="${usuarioLogueado.rol == 'ADMIN'}">
+        <a th:href="@{/productos/editar/{id}(id=${p.id})}" class="btn-edit">Editar</a>
+
+        <a th:href="@{/productos/eliminar/{id}(id=${p.id})}"
+           class="btn-eliminar"
+           onclick="return confirm('¿Estás seguro de que deseas eliminar este producto del inventario? Esta acción no se puede deshacer.');">
+          Eliminar
+        </a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <br>
+  <a th:href="@{/logout}" class="btn-logout">Cerrar Sesión</a>
+</div>
+
+</body>
+</html>
